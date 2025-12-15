@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Smart Task Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="to-do-list.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <h1>TaskFlow</h1>
+            </div>
+            <p class="tagline">Your smart task management solution</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <h3 id="total-tasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="completed-tasks">0</h3>
+                    <p>Completed</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="pending-tasks">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+        </header>
+
+        <div class="main-app">
+            <section class="input-section">
+                <h2><span id="form-title">Add New Task</span></h2>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-title">Task Title <span class="required">*</span></label>
+                        <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                        <small class="error-message" id="title-error"></small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-desc">Description</label>
+                        <textarea id="task-desc" placeholder="Add details about your task..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <div class="priority-options">
+                            <div class="priority-btn active" data-priority="low">Low</div>
+                            <div class="priority-btn" data-priority="medium">Medium</div>
+                            <div class="priority-btn" data-priority="high">High</div>
+                        </div>
+                        <input type="hidden" id="task-priority" value="low">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-date">Due Date</label>
+                        <input type="date" id="task-date">
+                        <small class="date-hint">Leave empty for no due date</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <i class="fas fa-plus-circle"></i> <span id="submit-text">Add Task</span>
+                    </button>
+                    <button type="button" class="btn" id="cancel-btn" style="background: #eaeaea; color: var(--dark); margin-top: 10px; display: none;">
+                        <i class="fas fa-times"></i> Cancel Edit
+                    </button>
+                </form>
+                
+                <div class="form-group" style="margin-top: 30px;">
+                    <h3>Quick Actions</h3>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="button" id="clear-completed" class="clear-btn">
+                            <i class="fas fa-check-double"></i> Clear Completed
+                        </button>
+                        <button type="button" id="clear-all" class="clear-btn">
+                            <i class="fas fa-trash-alt"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2>My Tasks</h2>
+                    <div class="filter-options">
+                        <div class="filter-btn active" data-filter="all">All</div>
+                        <div class="filter-btn" data-filter="pending">Pending</div>
+                        <div class="filter-btn" data-filter="completed">Completed</div>
+                        <div class="filter-btn" data-filter="today">Today</div>
+                    </div>
+                </div>
+                
+                <div class="actions-row">
+                    <div class="search-bar" style="flex: 1;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search tasks...">
+                    </div>
+                    <div class="sort-options">
+                        <select id="sort-select">
+                            <option value="date-added">Date Added</option>
+                            <option value="due-date">Due Date</option>
+                            <option value="priority">Priority</option>
+                            <option value="alphabetical">Alphabetical</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="task-list" id="task-list">
+                    <!-- Tasks will be dynamically added here -->
+                    <div class="empty-state" id="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task using the form on the left</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>TaskFlow &copy; 2025 | Made with <i class="fas fa-heart" style="color: var(--accent);"></i> | Tasks saved locally</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;" id="last-saved"></p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div class="notification-content">
+            <h4 id="notification-title">Task Added</h4>
+            <p id="notification-message">Your task has been added successfully</p>
+        </div>
+    </div>
+
+    <script src="to-do-list.js"></script>
+</body>
+</html>
